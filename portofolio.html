@@ -1,0 +1,1231 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Muhajirin — Android & Full-Stack Web Developer</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                        mono: ['"JetBrains Mono"', 'monospace'],
+                    },
+                    colors: {
+                        canvas: '#080B10',
+                        surface: '#0E131B',
+                        surfaceHover: '#141B26',
+                        borderSubtle: '#1E293B',
+                        accent: '#22D3EE',
+                        accentDim: 'rgba(34, 211, 238, 0.12)',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #080B10;
+            color: #E2E8F0;
+            background-image: 
+                radial-gradient(rgba(34, 211, 238, 0.08) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(8, 11, 16, 0.92), rgba(8, 11, 16, 0.98));
+            background-size: 28px 28px, 100% 100%;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #080B10;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #1E293B;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #334155;
+        }
+
+        /* Terminal Blinking Cursor */
+        @keyframes blink {
+            0%, 49% { opacity: 1; }
+            50%, 100% { opacity: 0; }
+        }
+        .cursor-blink {
+            animation: blink 1s infinite;
+        }
+
+        /* Cropped Demo Day Certificate Sprite Utility */
+        .cert-crop-top {
+            background-image: url('./demo-day.jpeg');
+            background-size: 100% 300%;
+            background-position: center 0%;
+            background-repeat: no-repeat;
+        }
+        .cert-crop-mid {
+            background-image: url('./demo-day.jpeg');
+            background-size: 100% 300%;
+            background-position: center 50%;
+            background-repeat: no-repeat;
+        }
+        .cert-crop-bot {
+            background-image: url('./demo-day.jpeg');
+            background-size: 100% 300%;
+            background-position: center 100%;
+            background-repeat: no-repeat;
+        }
+
+        /* Blueprint Corner Reticles */
+        .reticle-tl::before {
+            content: '';
+            position: absolute;
+            top: -1px;
+            left: -1px;
+            width: 14px;
+            height: 14px;
+            border-top: 2px solid #22D3EE;
+            border-left: 2px solid #22D3EE;
+            border-top-left-radius: 6px;
+        }
+        .reticle-br::after {
+            content: '';
+            position: absolute;
+            bottom: -1px;
+            right: -1px;
+            width: 14px;
+            height: 14px;
+            border-bottom: 2px solid #22D3EE;
+            border-right: 2px solid #22D3EE;
+            border-bottom-right-radius: 6px;
+        }
+    </style>
+</head>
+<body class="font-sans antialiased selection:bg-accent/30 selection:text-accent">
+
+    <!-- Top Navigation Bar -->
+    <header class="sticky top-0 z-40 border-b border-borderSubtle/80 bg-canvas/85 backdrop-blur-md">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+            <a href="#" class="flex items-center gap-2.5 group">
+                <div class="w-8 h-8 rounded-lg bg-surface border border-borderSubtle flex items-center justify-center font-mono text-xs font-bold text-accent group-hover:border-accent/60 transition-colors">
+                    M_
+                </div>
+                <div class="flex flex-col">
+                    <span class="text-sm font-bold tracking-tight text-white">MUHAJIRIN</span>
+                    <span class="font-mono text-[10px] text-slate-400">SYS.DEV // V2.6</span>
+                </div>
+            </a>
+
+            <nav class="hidden md:flex items-center gap-7 text-xs font-mono text-slate-400">
+                <a href="#projects" class="hover:text-accent transition-colors">01. CASE_STUDIES</a>
+                <a href="#stack" class="hover:text-accent transition-colors">02. TECH_STACK</a>
+                <a href="#experience" class="hover:text-accent transition-colors">03. TIMELINE</a>
+                <a href="#certifications" class="hover:text-accent transition-colors">04. CREDENTIALS</a>
+                <a href="#endpoints" class="hover:text-accent transition-colors">05. ENDPOINTS</a>
+            </nav>
+
+            <div class="flex items-center gap-3">
+                <button onclick="copyEmailHeader()" id="headerCopyBtn" class="font-mono text-xs px-3.5 py-2 rounded-lg bg-surface hover:bg-surfaceHover border border-borderSubtle hover:border-accent/50 text-slate-200 transition-all flex items-center gap-2">
+                    <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+                    <span id="headerCopyText">muhajirin2425@gmail.com</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-6xl mx-auto px-4 sm:px-6 pt-10 pb-20 space-y-24">
+
+        <!-- HERO SECTION + DEVELOPER PORTRAIT + INTERACTIVE SYSTEM CONSOLE -->
+        <section class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start pt-2">
+            <!-- Left Column: Identity & Portrait -->
+            <div class="lg:col-span-7 space-y-6">
+                <div class="inline-flex items-center gap-2.5 px-3 py-1.5 rounded-full bg-surface border border-borderSubtle font-mono text-xs text-slate-300">
+                    <span class="relative flex h-2 w-2">
+                        <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-accent opacity-75"></span>
+                        <span class="relative inline-flex rounded-full h-2 w-2 bg-accent"></span>
+                    </span>
+                    <span>ONLINE // SEM 5 ITPLN — INFORMATICS ENGINEERING</span>
+                </div>
+
+                <!-- Headline + Portrait Block -->
+                <div class="flex flex-col sm:flex-row gap-6 items-start">
+                    <!-- Technical Developer Portrait Frame -->
+                    <div class="relative shrink-0 w-36 sm:w-40 md:w-44 rounded-xl bg-black border border-borderSubtle p-1.5 shadow-2xl reticle-tl reticle-br group">
+                        <div class="relative w-full aspect-[4/5] rounded-lg overflow-hidden bg-black">
+                            <img 
+                                src="./foto.png" 
+                                alt="Muhajirin — Android & Full-Stack Web Developer" 
+                                onerror="this.onerror=null; this.src='https://placehold.co/320x400/080B10/22D3EE?text=MUHAJIRIN';"
+                                class="w-full h-full object-cover object-[center_42%] scale-110 group-hover:scale-115 transition-transform duration-500"
+                            >
+                            <!-- Subtle Bottom Gradient Vignette -->
+                            <div class="absolute inset-x-0 bottom-0 h-12 bg-gradient-to-t from-black/90 via-black/40 to-transparent pointer-events-none"></div>
+                            <div class="absolute bottom-2 left-2 right-2 flex items-center justify-between font-mono text-[9px] text-slate-300">
+                                <span class="px-1.5 py-0.5 rounded bg-canvas/85 border border-borderSubtle/80 text-accent">ID: 202431128</span>
+                                <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Core Bio & Headline -->
+                    <div class="space-y-3.5">
+                        <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-white leading-[1.15]">
+                            Membangun Sistem <span class="text-accent">Android Native</span> &amp; <span class="text-white">Arsitektur Web</span> Terukur.
+                        </h1>
+                        <p class="text-sm sm:text-base text-slate-400 leading-relaxed">
+                            Mahasiswa Semester 5 S-1 Teknik Informatika di <strong class="text-slate-200 font-semibold">Institut Teknologi PLN (ITPLN)</strong> dengan latar belakang Teknik Komputer &amp; Jaringan (TKJ). Berfokus pada pengembangan aplikasi mobile berbasis <span class="font-mono text-xs text-accent bg-accentDim px-1.5 py-0.5 rounded">Kotlin / Jetpack Compose</span> dan sistem informasi operasional berbasis <span class="font-mono text-xs text-accent bg-accentDim px-1.5 py-0.5 rounded">PHP / MySQL / React</span>.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Quick Engineering Metrics -->
+                <div class="grid grid-cols-3 gap-3 pt-1">
+                    <div class="p-3.5 rounded-xl bg-surface border border-borderSubtle">
+                        <div class="font-mono text-[11px] text-slate-400">MOBILE_APPS</div>
+                        <div class="text-lg sm:text-xl font-bold text-white mt-0.5">3+ Native</div>
+                        <div class="font-mono text-[10px] text-accent mt-0.5">Compose &amp; Room</div>
+                    </div>
+                    <div class="p-3.5 rounded-xl bg-surface border border-borderSubtle">
+                        <div class="font-mono text-[11px] text-slate-400">WEB_SYSTEMS</div>
+                        <div class="text-lg sm:text-xl font-bold text-white mt-0.5">Full-Stack</div>
+                        <div class="font-mono text-[10px] text-accent mt-0.5">POS &amp; REST API</div>
+                    </div>
+                    <div class="p-3.5 rounded-xl bg-surface border border-borderSubtle">
+                        <div class="font-mono text-[11px] text-slate-400">CREDENTIALS</div>
+                        <div class="text-lg sm:text-xl font-bold text-white mt-0.5">6 Verified</div>
+                        <div class="font-mono text-[10px] text-accent mt-0.5">ITPLN &amp; Expo</div>
+                    </div>
+                </div>
+
+                <!-- Primary Navigation Links -->
+                <div class="flex flex-wrap items-center gap-3 pt-1">
+                    <a href="#projects" class="px-4 py-2.5 rounded-lg bg-accent text-canvas font-semibold text-xs sm:text-sm hover:bg-cyan-300 transition-colors inline-flex items-center gap-2">
+                        <span>Eksplorasi Studi Kasus</span>
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+                    </a>
+                    <a href="https://github.com/muhajirin2425" target="_blank" rel="noopener" class="px-4 py-2.5 rounded-lg bg-surface hover:bg-surfaceHover border border-borderSubtle text-slate-200 font-mono text-xs sm:text-sm transition-colors inline-flex items-center gap-2">
+                        <svg class="w-4 h-4 text-slate-400" fill="currentColor" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" clip-rule="evenodd"/></svg>
+                        <span>github.com/muhajirin2425</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Right Column: Interactive System Inspector & Terminal -->
+            <div class="lg:col-span-5">
+                <div class="rounded-xl bg-surface border border-borderSubtle overflow-hidden shadow-2xl">
+                    <!-- Window Header & Tabs -->
+                    <div class="flex items-center justify-between px-3.5 py-2.5 bg-canvas border-b border-borderSubtle">
+                        <div class="flex items-center gap-1.5">
+                            <span class="w-2.5 h-2.5 rounded-full bg-rose-500/80"></span>
+                            <span class="w-2.5 h-2.5 rounded-full bg-amber-500/80"></span>
+                            <span class="w-2.5 h-2.5 rounded-full bg-emerald-500/80"></span>
+                        </div>
+                        <div class="flex items-center gap-1 font-mono text-[11px]">
+                            <button onclick="switchConsoleTab('profile')" id="tab-profile" class="px-2.5 py-1 rounded bg-surface text-accent border border-borderSubtle transition-colors">
+                                profile.json
+                            </button>
+                            <button onclick="switchConsoleTab('stack')" id="tab-stack" class="px-2.5 py-1 rounded text-slate-400 hover:text-slate-200 transition-colors">
+                                stack.config
+                            </button>
+                            <button onclick="switchConsoleTab('terminal')" id="tab-terminal" class="px-2.5 py-1 rounded text-slate-400 hover:text-slate-200 transition-colors">
+                                terminal
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Tab 1: profile.json -->
+                    <div id="panel-profile" class="p-4 font-mono text-xs leading-relaxed overflow-x-auto text-slate-300">
+<pre><code>{
+  <span class="text-accent">"developer"</span>: <span class="text-emerald-400">"Muhajirin"</span>,
+  <span class="text-accent">"institution"</span>: <span class="text-emerald-400">"Institut Teknologi PLN"</span>,
+  <span class="text-accent">"program"</span>: <span class="text-emerald-400">"S-1 Teknik Informatika"</span>,
+  <span class="text-accent">"semester"</span>: <span class="text-amber-400">5</span>,
+  <span class="text-accent">"background"</span>: [
+    <span class="text-emerald-400">"SMK Teknik Komputer & Jaringan"</span>,
+    <span class="text-emerald-400">"6 Tahun Pendidikan Pesantren"</span>
+  ],
+  <span class="text-accent">"primary_focus"</span>: [
+    <span class="text-emerald-400">"Android Native (Kotlin/Compose)"</span>,
+    <span class="text-emerald-400">"Full-Stack Web (PHP/MySQL/React)"</span>
+  ],
+  <span class="text-accent">"internship_status"</span>: <span class="text-cyan-300">"READY_TO_DEPLOY"</span>
+}</code></pre>
+                    </div>
+
+                    <!-- Tab 2: stack.config -->
+                    <div id="panel-stack" class="hidden p-4 font-mono text-xs leading-relaxed overflow-x-auto text-slate-300">
+<pre><code><span class="text-slate-500"># PRODUCTION &amp; ACADEMIC TOOLCHAIN</span>
+[mobile]
+language   = <span class="text-emerald-400">"Kotlin"</span>
+ui_toolkit = <span class="text-emerald-400">"Jetpack Compose, XML, ViewBinding"</span>
+storage    = <span class="text-emerald-400">"Room Database (SQLite)"</span>
+networking = <span class="text-emerald-400">"Retrofit, RESTful API"</span>
+
+[web_backend]
+server     = <span class="text-emerald-400">"PHP 8+, MySQL / MariaDB"</span>
+frontend   = <span class="text-emerald-400">"React, Vite, JavaScript, Bootstrap"</span>
+vcs        = <span class="text-emerald-400">"Git, GitHub"</span>
+
+[infrastructure]
+network    = <span class="text-emerald-400">"Cisco Packet Tracer, Linux CentOS"</span></code></pre>
+                    </div>
+
+                    <!-- Tab 3: Interactive Terminal -->
+                    <div id="panel-terminal" class="hidden p-4 font-mono text-xs space-y-2.5">
+                        <div id="terminalOutput" class="h-52 overflow-y-auto space-y-2 text-slate-300 pr-1">
+                            <div class="text-slate-400">MuhajirinOS v2.6.0-itpln (tty1)</div>
+                            <div class="text-slate-400">Ketik perintah: <span class="text-accent">whoami</span>, <span class="text-accent">projects</span>, <span class="text-accent">certs</span>, <span class="text-accent">contact</span>, atau <span class="text-accent">clear</span>.</div>
+                        </div>
+                        <form onsubmit="handleTerminalCommand(event)" class="flex items-center gap-2 border-t border-borderSubtle pt-2.5">
+                            <span class="text-accent font-bold">guest@muhajirin:~$</span>
+                            <input 
+                                type="text" 
+                                id="terminalInput" 
+                                autocomplete="off"
+                                placeholder="whoami" 
+                                class="w-full bg-transparent text-white focus:outline-none placeholder-slate-600"
+                            >
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 01: CASE STUDIES / PROJECTS -->
+        <section id="projects" class="space-y-8">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-borderSubtle pb-5">
+                <div>
+                    <div class="font-mono text-xs text-accent mb-1">01 // CASE_STUDIES</div>
+                    <h2 class="text-2xl sm:text-3xl font-bold text-white tracking-tight">Proyek Perangkat Lunak &amp; Sistem</h2>
+                </div>
+                <!-- Filter Controls -->
+                <div class="flex items-center gap-1.5 bg-surface p-1 rounded-lg border border-borderSubtle font-mono text-xs">
+                    <button onclick="filterProjects('all')" id="filter-all" class="px-3 py-1.5 rounded-md bg-accent text-canvas font-semibold transition-all">ALL (4)</button>
+                    <button onclick="filterProjects('android')" id="filter-android" class="px-3 py-1.5 rounded-md text-slate-400 hover:text-white transition-all">ANDROID (3)</button>
+                    <button onclick="filterProjects('web')" id="filter-web" class="px-3 py-1.5 rounded-md text-slate-400 hover:text-white transition-all">WEB (1)</button>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6" id="projectsGrid">
+                <!-- Project 1: POS Toko Bangunan -->
+                <article data-category="web" class="project-card group rounded-xl bg-surface border border-borderSubtle hover:border-accent/60 p-6 flex flex-col justify-between transition-all">
+                    <div class="space-y-4">
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="font-mono text-[11px] px-2.5 py-1 rounded bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
+                                FULL-STACK WEB • CLIENT PROJECT
+                            </span>
+                            <span class="font-mono text-xs text-slate-400">2026</span>
+                        </div>
+                        <div>
+                            <h3 class="text-lg font-bold text-white group-hover:text-accent transition-colors">
+                                Sistem POS &amp; Inventaris Toko Bangunan
+                            </h3>
+                            <p class="font-mono text-xs text-slate-400 mt-0.5">Database: db_perlak_jaya • PHP &amp; MySQL</p>
+                        </div>
+                        <p class="text-sm text-slate-300 leading-relaxed">
+                            Sistem kasir dan manajemen inventaris berbasis web yang dirancang langsung bersama pemilik toko untuk mendigitalisasi arus barang, hak akses multi-peran (Admin/Kasir), serta pencatatan mutasi saldo multi-rekening bank (BSI &amp; Bank Aceh).
+                        </p>
+                        <div class="flex flex-wrap gap-1.5 pt-1">
+                            <span class="font-mono text-[11px] px-2 py-0.5 rounded bg-canvas border border-borderSubtle text-slate-300">PHP</span>
+                            <span class="font-mono text-[11px] px-2 py-0.5 rounded bg-canvas border border-borderSubtle text-slate-300">MySQL</span>
+                            <span class="font-mono text-[11px] px-2 py-0.5 rounded bg-canvas border border-borderSubtle text-slate-300">Role-Based Access</span>
+                            <span class="font-mono text-[11px] px-2 py-0.5 rounded bg-canvas border border-borderSubtle text-slate-300">Multi-Bank Ledger</span>
+                        </div>
+                    </div>
+                    <div class="pt-5 mt-5 border-t border-borderSubtle flex items-center justify-between">
+                        <span class="font-mono text-[11px] text-slate-400">ROLE: FREELANCE FULL-STACK</span>
+                        <button onclick="openProjectModal('pos')" class="font-mono text-xs text-accent hover:underline inline-flex items-center gap-1.5">
+                            <span>Inspect Architecture</span>
+                            <span>→</span>
+                        </button>
+                    </div>
+                </article>
+
+                <!-- Project 2: Tilik -->
+                <article data-category="android" class="project-card group rounded-xl bg-surface border border-borderSubtle hover:border-accent/60 p-6 flex flex-col justify-between transition-all">
+                    <div class="space-y-4">
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="font-mono text-[11px] px-2.5 py-1 rounded bg-cyan-500/10 text-accent border border-cyan-500/20">
+                                ANDROID NATIVE • CLIENT PROJECT
+                            </span>
+                            <span class="font-mono text-xs text-slate-400">2026</span>
+                        </div>
+                        <div>
+                            <h3 class="text-lg font-bold text-white group-hover:text-accent transition-colors">
+                                Aplikasi Kesehatan “Tilik”
+                            </h3>
+                            <p class="font-mono text-xs text-slate-400 mt-0.5">Kotlin • Jetpack Compose • Retrofit + PHP/MySQL</p>
+                        </div>
+                        <p class="text-sm text-slate-300 leading-relaxed">
+                            Aplikasi mobile untuk pencatatan riwayat kesehatan dan pemantauan gejala berdasarkan spesifikasi klien. Menggabungkan penyimpanan lokal Room Database dengan sinkronisasi REST API menuju backend PHP/MySQL menggunakan Retrofit.
+                        </p>
+                        <div class="flex flex-wrap gap-1.5 pt-1">
+                            <span class="font-mono text-[11px] px-2 py-0.5 rounded bg-canvas border border-borderSubtle text-slate-300">Kotlin</span>
+                            <span class="font-mono text-[11px] px-2 py-0.5 rounded bg-canvas border border-borderSubtle text-slate-300">Jetpack Compose</span>
+                            <span class="font-mono text-[11px] px-2 py-0.5 rounded bg-canvas border border-borderSubtle text-slate-300">Room DB</span>
+                            <span class="font-mono text-[11px] px-2 py-0.5 rounded bg-canvas border border-borderSubtle text-slate-300">Retrofit</span>
+                        </div>
+                    </div>
+                    <div class="pt-5 mt-5 border-t border-borderSubtle flex items-center justify-between">
+                        <span class="font-mono text-[11px] text-slate-400">ROLE: FREELANCE ANDROID</span>
+                        <button onclick="openProjectModal('tilik')" class="font-mono text-xs text-accent hover:underline inline-flex items-center gap-1.5">
+                            <span>Inspect Architecture</span>
+                            <span>→</span>
+                        </button>
+                    </div>
+                </article>
+
+                <!-- Project 3: SENS-HVA -->
+                <article data-category="android" class="project-card group rounded-xl bg-surface border border-borderSubtle hover:border-accent/60 p-6 flex flex-col justify-between transition-all">
+                    <div class="space-y-4">
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="font-mono text-[11px] px-2.5 py-1 rounded bg-cyan-500/10 text-accent border border-cyan-500/20">
+                                ANDROID NATIVE • CLIENT PROJECT
+                            </span>
+                            <span class="font-mono text-xs text-slate-400">2026</span>
+                        </div>
+                        <div>
+                            <h3 class="text-lg font-bold text-white group-hover:text-accent transition-colors">
+                                Aplikasi Kesiapsiagaan Darurat “SENS-HVA”
+                            </h3>
+                            <p class="font-mono text-xs text-slate-400 mt-0.5">Studi Kasus RSUD Cipayung • Compose &amp; Room</p>
+                        </div>
+                        <p class="text-sm text-slate-300 leading-relaxed">
+                            Aplikasi sistem keperawatan darurat dan perhitungan <em>Hazard Vulnerability Analysis</em> (HVA) untuk pemetaan tingkat risiko bencana rumah sakit. Dibangun dengan UI deklaratif Jetpack Compose dan skema relasional Room Database.
+                        </p>
+                        <div class="flex flex-wrap gap-1.5 pt-1">
+                            <span class="font-mono text-[11px] px-2 py-0.5 rounded bg-canvas border border-borderSubtle text-slate-300">Kotlin</span>
+                            <span class="font-mono text-[11px] px-2 py-0.5 rounded bg-canvas border border-borderSubtle text-slate-300">Jetpack Compose</span>
+                            <span class="font-mono text-[11px] px-2 py-0.5 rounded bg-canvas border border-borderSubtle text-slate-300">Room Database</span>
+                            <span class="font-mono text-[11px] px-2 py-0.5 rounded bg-canvas border border-borderSubtle text-slate-300">HVA Matrix</span>
+                        </div>
+                    </div>
+                    <div class="pt-5 mt-5 border-t border-borderSubtle flex items-center justify-between">
+                        <span class="font-mono text-[11px] text-slate-400">ROLE: FREELANCE ANDROID</span>
+                        <button onclick="openProjectModal('senshva')" class="font-mono text-xs text-accent hover:underline inline-flex items-center gap-1.5">
+                            <span>Inspect Architecture</span>
+                            <span>→</span>
+                        </button>
+                    </div>
+                </article>
+
+                <!-- Project 4: EcoMove -->
+                <article data-category="android" class="project-card group rounded-xl bg-surface border border-borderSubtle hover:border-accent/60 p-6 flex flex-col justify-between transition-all">
+                    <div class="space-y-4">
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="font-mono text-[11px] px-2.5 py-1 rounded bg-amber-500/10 text-amber-400 border border-amber-500/20">
+                                ANDROID NATIVE • ACADEMIC &amp; EXPO
+                            </span>
+                            <span class="font-mono text-xs text-slate-400">2026</span>
+                        </div>
+                        <div>
+                            <h3 class="text-lg font-bold text-white group-hover:text-accent transition-colors">
+                                Aplikasi Pelacak Kebugaran “EcoMove”
+                            </h3>
+                            <p class="font-mono text-xs text-slate-400 mt-0.5">Proyek UAS &amp; EXPO TECH ITPLN • Kotlin &amp; XML</p>
+                        </div>
+                        <p class="text-sm text-slate-300 leading-relaxed">
+                            Aplikasi Android untuk melacak aktivitas kebugaran harian sekaligus mengestimasi pengurangan jejak karbon dari mobilitas ramah lingkungan. Dipamerkan pada ajang EXPO TECH ITPLN 2025/2026.
+                        </p>
+                        <div class="flex flex-wrap gap-1.5 pt-1">
+                            <span class="font-mono text-[11px] px-2 py-0.5 rounded bg-canvas border border-borderSubtle text-slate-300">Kotlin</span>
+                            <span class="font-mono text-[11px] px-2 py-0.5 rounded bg-canvas border border-borderSubtle text-slate-300">XML Layout</span>
+                            <span class="font-mono text-[11px] px-2 py-0.5 rounded bg-canvas border border-borderSubtle text-slate-300">View Binding</span>
+                            <span class="font-mono text-[11px] px-2 py-0.5 rounded bg-canvas border border-borderSubtle text-slate-300">Room Database</span>
+                        </div>
+                    </div>
+                    <div class="pt-5 mt-5 border-t border-borderSubtle flex items-center justify-between">
+                        <span class="font-mono text-[11px] text-slate-400">ROLE: ANDROID DEVELOPER</span>
+                        <button onclick="openProjectModal('ecomove')" class="font-mono text-xs text-accent hover:underline inline-flex items-center gap-1.5">
+                            <span>Inspect Architecture</span>
+                            <span>→</span>
+                        </button>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- SECTION 02: TECHNICAL STACK MATRIX -->
+        <section id="stack" class="space-y-8">
+            <div class="border-b border-borderSubtle pb-5">
+                <div class="font-mono text-xs text-accent mb-1">02 // TECHNICAL_STACK</div>
+                <h2 class="text-2xl sm:text-3xl font-bold text-white tracking-tight">Kompetensi &amp; Ekosistem Teknologi</h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="rounded-xl bg-surface border border-borderSubtle p-6 space-y-4">
+                    <div class="flex items-center justify-between">
+                        <span class="font-mono text-xs font-bold text-accent">01. MOBILE_ENGINEERING</span>
+                        <span class="font-mono text-[11px] text-slate-500">PRIMARY</span>
+                    </div>
+                    <p class="text-xs text-slate-400 leading-relaxed">
+                        Pengembangan aplikasi Android native modern dengan arsitektur terstruktur dan manajemen persistensi lokal.
+                    </p>
+                    <div class="flex flex-wrap gap-2 pt-1">
+                        <span class="font-mono text-xs px-2.5 py-1 rounded-md bg-canvas border border-borderSubtle text-slate-200">Kotlin</span>
+                        <span class="font-mono text-xs px-2.5 py-1 rounded-md bg-canvas border border-borderSubtle text-slate-200">Jetpack Compose</span>
+                        <span class="font-mono text-xs px-2.5 py-1 rounded-md bg-canvas border border-borderSubtle text-slate-200">Android Studio</span>
+                        <span class="font-mono text-xs px-2.5 py-1 rounded-md bg-canvas border border-borderSubtle text-slate-200">Room Database</span>
+                        <span class="font-mono text-xs px-2.5 py-1 rounded-md bg-canvas border border-borderSubtle text-slate-200">Retrofit</span>
+                        <span class="font-mono text-xs px-2.5 py-1 rounded-md bg-canvas border border-borderSubtle text-slate-200">XML &amp; ViewBinding</span>
+                    </div>
+                </div>
+
+                <div class="rounded-xl bg-surface border border-borderSubtle p-6 space-y-4">
+                    <div class="flex items-center justify-between">
+                        <span class="font-mono text-xs font-bold text-emerald-400">02. WEB_AND_DATABASE</span>
+                        <span class="font-mono text-[11px] text-slate-500">FULL-STACK</span>
+                    </div>
+                    <p class="text-xs text-slate-400 leading-relaxed">
+                        Perancangan skema basis data relasional, layanan backend REST API, serta antarmuka web responsif.
+                    </p>
+                    <div class="flex flex-wrap gap-2 pt-1">
+                        <span class="font-mono text-xs px-2.5 py-1 rounded-md bg-canvas border border-borderSubtle text-slate-200">PHP</span>
+                        <span class="font-mono text-xs px-2.5 py-1 rounded-md bg-canvas border border-borderSubtle text-slate-200">MySQL</span>
+                        <span class="font-mono text-xs px-2.5 py-1 rounded-md bg-canvas border border-borderSubtle text-slate-200">JavaScript</span>
+                        <span class="font-mono text-xs px-2.5 py-1 rounded-md bg-canvas border border-borderSubtle text-slate-200">React &amp; Vite</span>
+                        <span class="font-mono text-xs px-2.5 py-1 rounded-md bg-canvas border border-borderSubtle text-slate-200">Bootstrap</span>
+                        <span class="font-mono text-xs px-2.5 py-1 rounded-md bg-canvas border border-borderSubtle text-slate-200">Git &amp; GitHub</span>
+                    </div>
+                </div>
+
+                <div class="rounded-xl bg-surface border border-borderSubtle p-6 space-y-4">
+                    <div class="flex items-center justify-between">
+                        <span class="font-mono text-xs font-bold text-amber-400">03. INFRASTRUCTURE_AND_OPS</span>
+                        <span class="font-mono text-[11px] text-slate-500">FOUNDATION</span>
+                    </div>
+                    <p class="text-xs text-slate-400 leading-relaxed">
+                        Pemahaman perangkat keras komputer, konfigurasi jaringan, dan administrasi sistem operasi berbasis Linux.
+                    </p>
+                    <div class="flex flex-wrap gap-2 pt-1">
+                        <span class="font-mono text-xs px-2.5 py-1 rounded-md bg-canvas border border-borderSubtle text-slate-200">Cisco Packet Tracer</span>
+                        <span class="font-mono text-xs px-2.5 py-1 rounded-md bg-canvas border border-borderSubtle text-slate-200">Linux (CentOS)</span>
+                        <span class="font-mono text-xs px-2.5 py-1 rounded-md bg-canvas border border-borderSubtle text-slate-200">Hardware Diagnostics</span>
+                        <span class="font-mono text-xs px-2.5 py-1 rounded-md bg-canvas border border-borderSubtle text-slate-200">Network Routing</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 03: EXPERIENCE & EDUCATION TIMELINE -->
+        <section id="experience" class="space-y-8">
+            <div class="border-b border-borderSubtle pb-5">
+                <div class="font-mono text-xs text-accent mb-1">03 // EXECUTION_LOG</div>
+                <h2 class="text-2xl sm:text-3xl font-bold text-white tracking-tight">Riwayat Akademik &amp; Pengalaman Lapangan</h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <!-- Education -->
+                <div class="space-y-4">
+                    <h3 class="font-mono text-xs uppercase tracking-wider text-slate-400">PENDIDIKAN_FORMAL</h3>
+                    <div class="space-y-4 border-l border-borderSubtle pl-5 ml-1">
+                        <div class="relative">
+                            <span class="absolute -left-[25px] top-1.5 w-2.5 h-2.5 rounded-full bg-accent ring-4 ring-canvas"></span>
+                            <div class="font-mono text-xs text-accent">2024 — SEKARANG (SEMESTER 5)</div>
+                            <div class="text-base font-bold text-white mt-0.5">Institut Teknologi PLN (ITPLN)</div>
+                            <div class="text-sm text-slate-400">S-1 Teknik Informatika</div>
+                        </div>
+                        <div class="relative">
+                            <span class="absolute -left-[25px] top-1.5 w-2.5 h-2.5 rounded-full bg-slate-600 ring-4 ring-canvas"></span>
+                            <div class="font-mono text-xs text-slate-400">2021 — 2024</div>
+                            <div class="text-base font-bold text-white mt-0.5">SMKS Darul Ihsan &amp; Dayah Darul Ihsan</div>
+                            <div class="text-sm text-slate-400">Teknik Komputer dan Jaringan (TKJ)</div>
+                        </div>
+                        <div class="relative">
+                            <span class="absolute -left-[25px] top-1.5 w-2.5 h-2.5 rounded-full bg-slate-700 ring-4 ring-canvas"></span>
+                            <div class="font-mono text-xs text-slate-400">2018 — 2021</div>
+                            <div class="text-base font-bold text-white mt-0.5">SMPS &amp; Dayah Terpadu Inshafuddin</div>
+                            <div class="text-sm text-slate-400">Pendidikan Menengah Pertama &amp; Pesantren</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Field Experience & Organization -->
+                <div class="space-y-4">
+                    <h3 class="font-mono text-xs uppercase tracking-wider text-slate-400">PENGALAMAN_KERJA_&_ORGANISASI</h3>
+                    <div class="space-y-4 border-l border-borderSubtle pl-5 ml-1">
+                        <div class="relative">
+                            <span class="absolute -left-[25px] top-1.5 w-2.5 h-2.5 rounded-full bg-emerald-400 ring-4 ring-canvas"></span>
+                            <div class="font-mono text-xs text-emerald-400">2026</div>
+                            <div class="text-base font-bold text-white mt-0.5">Freelance Android &amp; Full-Stack Web Developer</div>
+                            <div class="text-sm text-slate-400">Pengembangan sistem POS toko bangunan, aplikasi Tilik, dan SENS-HVA berbasis kebutuhan klien.</div>
+                        </div>
+                        <div class="relative">
+                            <span class="absolute -left-[25px] top-1.5 w-2.5 h-2.5 rounded-full bg-slate-500 ring-4 ring-canvas"></span>
+                            <div class="font-mono text-xs text-slate-400">2025</div>
+                            <div class="text-base font-bold text-white mt-0.5">Panitia Funtastic by HIMAKA ITPLN</div>
+                            <div class="text-sm text-slate-400">Staff Konsumsi — Koordinasi logistik kegiatan mahasiswa Teknik Informatika ITPLN.</div>
+                        </div>
+                        <div class="relative">
+                            <span class="absolute -left-[25px] top-1.5 w-2.5 h-2.5 rounded-full bg-slate-500 ring-4 ring-canvas"></span>
+                            <div class="font-mono text-xs text-slate-400">2023</div>
+                            <div class="text-base font-bold text-white mt-0.5">Praktik Kerja Lapangan (PKL) — CV. Smile Computer</div>
+                            <div class="text-sm text-slate-400">Dukungan teknis IT, instalasi sistem operasi, dan pemeliharaan perangkat keras/lunak.</div>
+                        </div>
+                        <div class="relative">
+                            <span class="absolute -left-[25px] top-1.5 w-2.5 h-2.5 rounded-full bg-slate-600 ring-4 ring-canvas"></span>
+                            <div class="font-mono text-xs text-slate-400">2022 — 2024</div>
+                            <div class="text-base font-bold text-white mt-0.5">OSIS SMKS Darul Ihsan</div>
+                            <div class="text-sm text-slate-400">Anggota Bidang Kebahasaan</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 04: VERIFIED CREDENTIALS & CERTIFICATIONS (6 CARDS WITH VISUAL THUMBNAILS) -->
+        <section id="certifications" class="space-y-8">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-borderSubtle pb-5">
+                <div>
+                    <div class="font-mono text-xs text-accent mb-1">04 // VERIFIED_CREDENTIALS &amp; CERTIFICATIONS</div>
+                    <h2 class="text-2xl sm:text-3xl font-bold text-white tracking-tight">Sertifikasi, Expo Teknologi &amp; Kredensial</h2>
+                </div>
+                <span class="font-mono text-xs text-slate-400">TOTAL_RECORDS: 06 VERIFIED</span>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Cert 1: EXPO TECH ITPLN - Pesan Bayu (Top Third of demo-day.jpeg) -->
+                <article onclick="openCertModal('pesanbayu')" class="cursor-pointer group rounded-xl bg-surface border border-borderSubtle hover:border-accent/60 overflow-hidden flex flex-col justify-between transition-all">
+                    <div>
+                        <div class="relative h-44 w-full bg-slate-900 cert-crop-top border-b border-borderSubtle overflow-hidden">
+                            <div class="absolute inset-0 bg-gradient-to-t from-surface via-surface/35 to-transparent"></div>
+                            <div class="absolute top-3 left-3 right-3 flex items-center justify-between gap-2">
+                                <span class="font-mono text-[10px] font-bold px-2 py-0.5 rounded bg-canvas/90 text-amber-400 border border-amber-400/30">EXPO &amp; DEMO DAY</span>
+                                <span class="font-mono text-[10px] px-2 py-0.5 rounded bg-canvas/90 text-slate-200 border border-borderSubtle">ITPLN 2025/2026</span>
+                            </div>
+                            <div class="absolute bottom-2.5 left-3 right-3 px-2.5 py-1.5 rounded-lg bg-canvas/90 backdrop-blur-sm border border-borderSubtle/80">
+                                <div class="font-mono text-[9px] text-slate-400">NO. SERTIFIKAT</div>
+                                <div class="font-mono text-[11px] font-semibold text-white truncate">0031.152/SER/1/A0/01/2026</div>
+                            </div>
+                        </div>
+                        <div class="p-5 space-y-2">
+                            <div class="font-mono text-[11px] text-emerald-400">Peserta (Anggota Kelompok) • 12 - 15 Januari 2026</div>
+                            <h3 class="text-base font-bold text-white group-hover:text-accent transition-colors leading-snug">
+                                EXPO TECH ITPLN 2025/2026 — Kelompok Pesan Bayu
+                            </h3>
+                            <p class="text-xs text-slate-400 line-clamp-2 leading-relaxed">
+                                Penghargaan atas keikutsertaan sebagai Anggota Kelompok Pesan Bayu dalam pameran dan demo karya teknologi EXPO TECH ITPLN.
+                            </p>
+                        </div>
+                    </div>
+                    <div class="px-5 py-3 border-t border-borderSubtle/80 flex items-center justify-between font-mono text-xs text-accent">
+                        <span>Verifikasi Detail</span>
+                        <span class="group-hover:translate-x-0.5 transition-transform">↗</span>
+                    </div>
+                </article>
+
+                <!-- Cert 2: EXPO TECH ITPLN - EcoMove (Middle Third of demo-day.jpeg) -->
+                <article onclick="openCertModal('ecomove_cert')" class="cursor-pointer group rounded-xl bg-surface border border-borderSubtle hover:border-accent/60 overflow-hidden flex flex-col justify-between transition-all">
+                    <div>
+                        <div class="relative h-44 w-full bg-slate-900 cert-crop-mid border-b border-borderSubtle overflow-hidden">
+                            <div class="absolute inset-0 bg-gradient-to-t from-surface via-surface/35 to-transparent"></div>
+                            <div class="absolute top-3 left-3 right-3 flex items-center justify-between gap-2">
+                                <span class="font-mono text-[10px] font-bold px-2 py-0.5 rounded bg-canvas/90 text-amber-400 border border-amber-400/30">EXPO &amp; DEMO DAY</span>
+                                <span class="font-mono text-[10px] px-2 py-0.5 rounded bg-canvas/90 text-slate-200 border border-borderSubtle">ITPLN 2025/2026</span>
+                            </div>
+                            <div class="absolute bottom-2.5 left-3 right-3 px-2.5 py-1.5 rounded-lg bg-canvas/90 backdrop-blur-sm border border-borderSubtle/80">
+                                <div class="font-mono text-[9px] text-slate-400">NO. SERTIFIKAT</div>
+                                <div class="font-mono text-[11px] font-semibold text-white truncate">0031.153/SER/1/A0/01/2026</div>
+                            </div>
+                        </div>
+                        <div class="p-5 space-y-2">
+                            <div class="font-mono text-[11px] text-emerald-400">Peserta (Anggota Kelompok) • 12 - 15 Januari 2026</div>
+                            <h3 class="text-base font-bold text-white group-hover:text-accent transition-colors leading-snug">
+                                EXPO TECH ITPLN 2025/2026 — Kelompok EcoMove
+                            </h3>
+                            <p class="text-xs text-slate-400 line-clamp-2 leading-relaxed">
+                                Penghargaan atas keikutsertaan sebagai Anggota Kelompok EcoMove (aplikasi pelacak aktivitas &amp; jejak karbon) dalam EXPO TECH ITPLN.
+                            </p>
+                        </div>
+                    </div>
+                    <div class="px-5 py-3 border-t border-borderSubtle/80 flex items-center justify-between font-mono text-xs text-accent">
+                        <span>Verifikasi Detail</span>
+                        <span class="group-hover:translate-x-0.5 transition-transform">↗</span>
+                    </div>
+                </article>
+
+                <!-- Cert 3: EXPO TECH ITPLN - Cateye (Bottom Third of demo-day.jpeg) -->
+                <article onclick="openCertModal('cateye')" class="cursor-pointer group rounded-xl bg-surface border border-borderSubtle hover:border-accent/60 overflow-hidden flex flex-col justify-between transition-all">
+                    <div>
+                        <div class="relative h-44 w-full bg-slate-900 cert-crop-bot border-b border-borderSubtle overflow-hidden">
+                            <div class="absolute inset-0 bg-gradient-to-t from-surface via-surface/35 to-transparent"></div>
+                            <div class="absolute top-3 left-3 right-3 flex items-center justify-between gap-2">
+                                <span class="font-mono text-[10px] font-bold px-2 py-0.5 rounded bg-canvas/90 text-amber-400 border border-amber-400/30">EXPO &amp; DEMO DAY</span>
+                                <span class="font-mono text-[10px] px-2 py-0.5 rounded bg-canvas/90 text-slate-200 border border-borderSubtle">ITPLN 2025/2026</span>
+                            </div>
+                            <div class="absolute bottom-2.5 left-3 right-3 px-2.5 py-1.5 rounded-lg bg-canvas/90 backdrop-blur-sm border border-borderSubtle/80">
+                                <div class="font-mono text-[9px] text-slate-400">NO. SERTIFIKAT</div>
+                                <div class="font-mono text-[11px] font-semibold text-white truncate">0031.154/SER/1/A0/01/2026</div>
+                            </div>
+                        </div>
+                        <div class="p-5 space-y-2">
+                            <div class="font-mono text-[11px] text-emerald-400">Peserta (Anggota Kelompok) • 12 - 15 Januari 2026</div>
+                            <h3 class="text-base font-bold text-white group-hover:text-accent transition-colors leading-snug">
+                                EXPO TECH ITPLN 2025/2026 — Kelompok Cateye
+                            </h3>
+                            <p class="text-xs text-slate-400 line-clamp-2 leading-relaxed">
+                                Penghargaan atas keikutsertaan sebagai Anggota Kelompok Cateye dalam pameran karya inovasi mahasiswa EXPO TECH ITPLN.
+                            </p>
+                        </div>
+                    </div>
+                    <div class="px-5 py-3 border-t border-borderSubtle/80 flex items-center justify-between font-mono text-xs text-accent">
+                        <span>Verifikasi Detail</span>
+                        <span class="group-hover:translate-x-0.5 transition-transform">↗</span>
+                    </div>
+                </article>
+
+                <!-- Cert 4: Webinar Lab Embedded System & Computer Network (sertif-webinar.jpg) -->
+                <article onclick="openCertModal('webinar')" class="cursor-pointer group rounded-xl bg-surface border border-borderSubtle hover:border-accent/60 overflow-hidden flex flex-col justify-between transition-all">
+                    <div>
+                        <div class="relative h-44 w-full bg-slate-900 border-b border-borderSubtle overflow-hidden">
+                            <img 
+                                src="./sertif-webinar.jpg" 
+                                alt="Sertifikat Webinar Lab Embedded System & Computer Network" 
+                                onerror="this.onerror=null; this.src='https://placehold.co/600x400/0E131B/22D3EE?text=WEBINAR+EMBEDDED+SYSTEM';"
+                                class="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-300"
+                            >
+                            <div class="absolute inset-0 bg-gradient-to-t from-surface via-surface/35 to-transparent"></div>
+                            <div class="absolute top-3 left-3 right-3 flex items-center justify-between gap-2">
+                                <span class="font-mono text-[10px] font-bold px-2 py-0.5 rounded bg-canvas/90 text-accent border border-accent/30">WEBINAR LAB</span>
+                                <span class="font-mono text-[10px] px-2 py-0.5 rounded bg-canvas/90 text-slate-200 border border-borderSubtle">FTEN ITPLN</span>
+                            </div>
+                            <div class="absolute bottom-2.5 left-3 right-3 px-2.5 py-1.5 rounded-lg bg-canvas/90 backdrop-blur-sm border border-borderSubtle/80">
+                                <div class="font-mono text-[9px] text-slate-400">NO. SERTIFIKAT</div>
+                                <div class="font-mono text-[11px] font-semibold text-white truncate">008/ES-WB02/06/2026</div>
+                            </div>
+                        </div>
+                        <div class="p-5 space-y-2">
+                            <div class="font-mono text-[11px] text-emerald-400">Peserta • 14 Juni 2026</div>
+                            <h3 class="text-base font-bold text-white group-hover:text-accent transition-colors leading-snug">
+                                Webinar Lab Embedded System &amp; Computer Network
+                            </h3>
+                            <p class="text-xs text-slate-400 line-clamp-2 leading-relaxed">
+                                Tema: “Negosiasi Efektif Berbasis Emotional Intelligence” — Fakultas Telematika Energi ITPLN.
+                            </p>
+                        </div>
+                    </div>
+                    <div class="px-5 py-3 border-t border-borderSubtle/80 flex items-center justify-between font-mono text-xs text-accent">
+                        <span>Verifikasi Detail</span>
+                        <span class="group-hover:translate-x-0.5 transition-transform">↗</span>
+                    </div>
+                </article>
+
+                <!-- Cert 5: Seminar Nasional HIMAKA ITPLN (sertif-semnas.jpg) -->
+                <article onclick="openCertModal('semnas')" class="cursor-pointer group rounded-xl bg-surface border border-borderSubtle hover:border-accent/60 overflow-hidden flex flex-col justify-between transition-all">
+                    <div>
+                        <div class="relative h-44 w-full bg-slate-900 border-b border-borderSubtle overflow-hidden">
+                            <img 
+                                src="./sertif-semnas.jpg" 
+                                alt="Sertifikat Seminar Nasional HIMAKA ITPLN" 
+                                onerror="this.onerror=null; this.src='https://placehold.co/600x400/0E131B/22D3EE?text=SEMINAR+NASIONAL+HIMAKA';"
+                                class="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-300"
+                            >
+                            <div class="absolute inset-0 bg-gradient-to-t from-surface via-surface/35 to-transparent"></div>
+                            <div class="absolute top-3 left-3 right-3 flex items-center justify-between gap-2">
+                                <span class="font-mono text-[10px] font-bold px-2 py-0.5 rounded bg-canvas/90 text-cyan-300 border border-cyan-400/30">SEMINAR NASIONAL</span>
+                                <span class="font-mono text-[10px] px-2 py-0.5 rounded bg-canvas/90 text-slate-200 border border-borderSubtle">HIMAKA ITPLN</span>
+                            </div>
+                            <div class="absolute bottom-2.5 left-3 right-3 px-2.5 py-1.5 rounded-lg bg-canvas/90 backdrop-blur-sm border border-borderSubtle/80">
+                                <div class="font-mono text-[9px] text-slate-400">NO. SERTIFIKAT</div>
+                                <div class="font-mono text-[11px] font-semibold text-white truncate">0228.178/SER/4/D0/07/2026</div>
+                            </div>
+                        </div>
+                        <div class="p-5 space-y-2">
+                            <div class="font-mono text-[11px] text-emerald-400">Peserta • 24 Juni 2026</div>
+                            <h3 class="text-base font-bold text-white group-hover:text-accent transition-colors leading-snug">
+                                Seminar Nasional HIMAKA ITPLN 2026
+                            </h3>
+                            <p class="text-xs text-slate-400 line-clamp-2 leading-relaxed">
+                                Tema: “Peran Green IT dan Big Data dalam Mendukung Transisi Industri 5.0” — Himpunan Mahasiswa Teknik Informatika ITPLN.
+                            </p>
+                        </div>
+                    </div>
+                    <div class="px-5 py-3 border-t border-borderSubtle/80 flex items-center justify-between font-mono text-xs text-accent">
+                        <span>Verifikasi Detail</span>
+                        <span class="group-hover:translate-x-0.5 transition-transform">↗</span>
+                    </div>
+                </article>
+
+                <!-- Cert 6: Funtastic by HIMAKA ITPLN (sertfi-panit-funtastic.jpg) -->
+                <article onclick="openCertModal('funtastic')" class="cursor-pointer group rounded-xl bg-surface border border-borderSubtle hover:border-accent/60 overflow-hidden flex flex-col justify-between transition-all">
+                    <div>
+                        <div class="relative h-44 w-full bg-slate-900 border-b border-borderSubtle overflow-hidden">
+                            <img 
+                                src="./sertfi-panit-funtastic.jpg" 
+                                alt="Sertifikat Apresiasi Funtastic by HIMAKA ITPLN" 
+                                onerror="this.onerror=null; this.src='https://placehold.co/600x400/0E131B/22D3EE?text=FUNTASTIC+HIMAKA';"
+                                class="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-300"
+                            >
+                            <div class="absolute inset-0 bg-gradient-to-t from-surface via-surface/35 to-transparent"></div>
+                            <div class="absolute top-3 left-3 right-3 flex items-center justify-between gap-2">
+                                <span class="font-mono text-[10px] font-bold px-2 py-0.5 rounded bg-canvas/90 text-emerald-400 border border-emerald-400/30">KEPANITIAAN</span>
+                                <span class="font-mono text-[10px] px-2 py-0.5 rounded bg-canvas/90 text-slate-200 border border-borderSubtle">HIMAKA ITPLN</span>
+                            </div>
+                            <div class="absolute bottom-2.5 left-3 right-3 px-2.5 py-1.5 rounded-lg bg-canvas/90 backdrop-blur-sm border border-borderSubtle/80">
+                                <div class="font-mono text-[9px] text-slate-400">NO. SERTIFIKAT</div>
+                                <div class="font-mono text-[11px] font-semibold text-white truncate">0242/39/SER/4/D0/10/2025</div>
+                            </div>
+                        </div>
+                        <div class="p-5 space-y-2">
+                            <div class="font-mono text-[11px] text-emerald-400">Staff Konsumsi (Panitia) • 23 - 27 September 2025</div>
+                            <h3 class="text-base font-bold text-white group-hover:text-accent transition-colors leading-snug">
+                                Funtastic by HIMAKA ITPLN
+                            </h3>
+                            <p class="text-xs text-slate-400 line-clamp-2 leading-relaxed">
+                                Sertifikat apresiasi atas dedikasi dan kontribusi aktif sebagai Staff Konsumsi dalam penyelenggaraan Funtastic by HIMAKA di ITPLN.
+                            </p>
+                        </div>
+                    </div>
+                    <div class="px-5 py-3 border-t border-borderSubtle/80 flex items-center justify-between font-mono text-xs text-accent">
+                        <span>Verifikasi Detail</span>
+                        <span class="group-hover:translate-x-0.5 transition-transform">↗</span>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- SECTION 05: DIRECT ENDPOINTS & PROFILES -->
+        <section id="endpoints" class="space-y-8">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 border-b border-borderSubtle pb-5">
+                <div>
+                    <div class="font-mono text-xs text-accent mb-1">05 // DIRECT_ENDPOINTS &amp; PROFILES</div>
+                    <h2 class="text-2xl sm:text-3xl font-bold text-white tracking-tight">Koneksi &amp; Repositori</h2>
+                </div>
+                <span class="font-mono text-xs text-slate-400">Jakarta, Indonesia • Semester 5 ITPLN</span>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+                <!-- Primary Email Endpoint -->
+                <div class="rounded-xl bg-surface border border-borderSubtle p-5 flex flex-col justify-between space-y-4">
+                    <div class="space-y-1.5">
+                        <div class="font-mono text-[11px] text-slate-400">PRIMARY_EMAIL</div>
+                        <div class="font-mono text-sm font-semibold text-white break-all">muhajirin2425@gmail.com</div>
+                    </div>
+                    <button onclick="copyEmailFooter()" id="footerCopyBtn" class="w-full py-2 px-3 rounded-lg bg-canvas hover:bg-surfaceHover border border-borderSubtle hover:border-accent/50 font-mono text-xs text-accent transition-colors text-center">
+                        Salin Alamat Email
+                    </button>
+                </div>
+
+                <!-- GitHub Primary Endpoint -->
+                <div class="rounded-xl bg-surface border border-borderSubtle p-5 flex flex-col justify-between space-y-4">
+                    <div class="space-y-1.5">
+                        <div class="font-mono text-[11px] text-slate-400">GITHUB_PRIMARY</div>
+                        <div class="font-mono text-sm font-semibold text-white">github.com/muhajirin2425</div>
+                    </div>
+                    <a href="https://github.com/muhajirin2425" target="_blank" rel="noopener" class="w-full py-2 px-3 rounded-lg bg-canvas hover:bg-surfaceHover border border-borderSubtle hover:border-accent/50 font-mono text-xs text-slate-200 transition-colors text-center block">
+                        Buka Repositori ↗
+                    </a>
+                </div>
+
+                <!-- GitHub Archive Endpoint -->
+                <div class="rounded-xl bg-surface border border-borderSubtle p-5 flex flex-col justify-between space-y-4">
+                    <div class="space-y-1.5">
+                        <div class="font-mono text-[11px] text-slate-400">GITHUB_ARCHIVE</div>
+                        <div class="font-mono text-sm font-semibold text-white">github.com/vulcaneise</div>
+                    </div>
+                    <a href="https://github.com/vulcaneise" target="_blank" rel="noopener" class="w-full py-2 px-3 rounded-lg bg-canvas hover:bg-surfaceHover border border-borderSubtle hover:border-accent/50 font-mono text-xs text-slate-200 transition-colors text-center block">
+                        Buka Repositori ↗
+                    </a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-borderSubtle bg-canvas/90 py-6">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-3 font-mono text-xs text-slate-500">
+            <div>© 2026 MUHAJIRIN — S-1 Teknik Informatika ITPLN</div>
+            <div>Jakarta, Indonesia</div>
+        </div>
+    </footer>
+
+    <!-- PROJECT ARCHITECTURE INSPECTION MODAL -->
+    <div id="projectModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4">
+        <div class="w-full max-w-2xl rounded-2xl bg-surface border border-borderSubtle shadow-2xl overflow-hidden animate-fadeIn">
+            <div class="flex items-center justify-between px-5 py-3.5 bg-canvas border-b border-borderSubtle">
+                <div class="font-mono text-xs text-accent" id="modalProjectTag">ARCHITECTURE_INSPECTOR</div>
+                <button onclick="closeProjectModal()" class="text-slate-400 hover:text-white font-mono text-sm px-2 py-0.5 rounded hover:bg-surface">✕</button>
+            </div>
+            <div class="p-6 space-y-5 max-h-[82vh] overflow-y-auto">
+                <div>
+                    <h3 class="text-xl font-bold text-white" id="modalProjectTitle">Project Title</h3>
+                    <p class="font-mono text-xs text-slate-400 mt-1" id="modalProjectStack">Stack Details</p>
+                </div>
+                <div class="p-4 rounded-xl bg-canvas border border-borderSubtle font-mono text-xs text-cyan-300 overflow-x-auto leading-relaxed" id="modalProjectDiagram"></div>
+                <div class="space-y-2">
+                    <div class="font-mono text-xs text-slate-400 uppercase">Implementasi Teknis:</div>
+                    <ul class="space-y-1.5 text-sm text-slate-300 list-disc pl-5" id="modalProjectBullets"></ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- CERTIFICATE CREDENTIAL INSPECTION MODAL -->
+    <div id="certModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/85 backdrop-blur-sm p-4">
+        <div class="w-full max-w-2xl rounded-2xl bg-surface border border-borderSubtle shadow-2xl overflow-hidden">
+            <div class="flex items-center justify-between px-5 py-3.5 bg-canvas border-b border-borderSubtle">
+                <div class="font-mono text-xs text-accent">CREDENTIAL_VERIFICATION_RECORD</div>
+                <button onclick="closeCertModal()" class="text-slate-400 hover:text-white font-mono text-sm px-2 py-0.5 rounded hover:bg-surface">✕</button>
+            </div>
+            <div class="p-6 space-y-5 max-h-[85vh] overflow-y-auto">
+                <!-- Visual Preview Box inside Modal -->
+                <div id="modalCertPreviewContainer" class="w-full rounded-xl overflow-hidden border border-borderSubtle bg-slate-900"></div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 font-mono text-xs">
+                    <div class="p-3 rounded-lg bg-canvas border border-borderSubtle">
+                        <div class="text-slate-400 text-[10px]">NOMOR_SERI</div>
+                        <div class="text-white font-semibold mt-0.5" id="modalCertSerial">-</div>
+                    </div>
+                    <div class="p-3 rounded-lg bg-canvas border border-borderSubtle">
+                        <div class="text-slate-400 text-[10px]">TANGGAL_KEGIATAN</div>
+                        <div class="text-emerald-400 font-semibold mt-0.5" id="modalCertDate">-</div>
+                    </div>
+                    <div class="p-3 rounded-lg bg-canvas border border-borderSubtle">
+                        <div class="text-slate-400 text-[10px]">PERAN / STATUS</div>
+                        <div class="text-cyan-300 font-semibold mt-0.5" id="modalCertRole">-</div>
+                    </div>
+                    <div class="p-3 rounded-lg bg-canvas border border-borderSubtle">
+                        <div class="text-slate-400 text-[10px]">PENERBIT</div>
+                        <div class="text-white font-semibold mt-0.5" id="modalCertIssuer">-</div>
+                    </div>
+                </div>
+
+                <div class="space-y-1.5">
+                    <h3 class="text-lg font-bold text-white" id="modalCertTitle">Certificate Title</h3>
+                    <p class="text-sm text-slate-300 leading-relaxed" id="modalCertDesc">Description</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Utility: Escape HTML to prevent injection in terminal
+        function escapeHtml(text) {
+            const div = document.createElement('div');
+            div.textContent = text;
+            return div.innerHTML;
+        }
+
+        // Clipboard Copy Utility (with execCommand fallback for iFrame environments)
+        function copyToClipboard(text, callback) {
+            const tempInput = document.createElement('textarea');
+            tempInput.value = text;
+            tempInput.style.position = 'fixed';
+            tempInput.style.opacity = '0';
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            try {
+                document.execCommand('copy');
+                if (callback) callback();
+            } catch (err) {
+                console.error('Copy failed:', err);
+            }
+            document.body.removeChild(tempInput);
+        }
+
+        function copyEmailHeader() {
+            copyToClipboard('muhajirin2425@gmail.com', () => {
+                const label = document.getElementById('headerCopyText');
+                const original = label.textContent;
+                label.textContent = 'Copied to clipboard!';
+                label.classList.add('text-accent');
+                setTimeout(() => {
+                    label.textContent = original;
+                    label.classList.remove('text-accent');
+                }, 2000);
+            });
+        }
+
+        function copyEmailFooter() {
+            copyToClipboard('muhajirin2425@gmail.com', () => {
+                const btn = document.getElementById('footerCopyBtn');
+                const original = btn.textContent;
+                btn.textContent = '✓ Tersalin: muhajirin2425@gmail.com';
+                setTimeout(() => {
+                    btn.textContent = original;
+                }, 2000);
+            });
+        }
+
+        // Console Tabs Switching
+        function switchConsoleTab(tabName) {
+            const tabs = ['profile', 'stack', 'terminal'];
+            tabs.forEach(t => {
+                const btn = document.getElementById(`tab-${t}`);
+                const panel = document.getElementById(`panel-${t}`);
+                if (t === tabName) {
+                    btn.className = 'px-2.5 py-1 rounded bg-surface text-accent border border-borderSubtle transition-colors';
+                    panel.classList.remove('hidden');
+                } else {
+                    btn.className = 'px-2.5 py-1 rounded text-slate-400 hover:text-slate-200 transition-colors';
+                    panel.classList.add('hidden');
+                }
+            });
+            if (tabName === 'terminal') {
+                document.getElementById('terminalInput').focus();
+            }
+        }
+
+        // Interactive Terminal Command Handler
+        function handleTerminalCommand(e) {
+            e.preventDefault();
+            const inputEl = document.getElementById('terminalInput');
+            const outputEl = document.getElementById('terminalOutput');
+            const rawCmd = inputEl.value.trim();
+            const cmd = rawCmd.toLowerCase();
+
+            if (!rawCmd) return;
+
+            const cmdLine = document.createElement('div');
+            cmdLine.innerHTML = `<span class="text-accent font-bold">guest@muhajirin:~$</span> <span class="text-white">${escapeHtml(rawCmd)}</span>`;
+            outputEl.appendChild(cmdLine);
+
+            if (cmd === 'clear') {
+                outputEl.innerHTML = '';
+                inputEl.value = '';
+                return;
+            }
+
+            const responseLine = document.createElement('div');
+            responseLine.className = 'text-slate-300 pl-2 border-l-2 border-borderSubtle';
+
+            if (cmd === 'whoami') {
+                responseLine.innerHTML = `Muhajirin — Mahasiswa Semester 5 S-1 Teknik Informatika ITPLN.<br>Fokus: Android Native (Kotlin/Jetpack Compose) &amp; Full-Stack Web (PHP/MySQL/React).`;
+            } else if (cmd === 'projects') {
+                responseLine.innerHTML = `1. Sistem POS &amp; Inventaris Toko Bangunan (PHP/MySQL)<br>2. Aplikasi Kesehatan "Tilik" (Kotlin/Compose/Retrofit)<br>3. Aplikasi Darurat "SENS-HVA" (Kotlin/Compose/Room)<br>4. Aplikasi Kebugaran "EcoMove" (Kotlin/XML/Room)`;
+            } else if (cmd === 'certs') {
+                responseLine.innerHTML = `6 Sertifikat Terverifikasi:<br>• EXPO TECH ITPLN (Pesan Bayu, EcoMove, Cateye)<br>• Webinar Lab Embedded System &amp; Computer Network<br>• Seminar Nasional HIMAKA ITPLN 2026<br>• Panitia Funtastic by HIMAKA ITPLN`;
+            } else if (cmd === 'contact') {
+                responseLine.innerHTML = `Email  : muhajirin2425@gmail.com<br>GitHub : github.com/muhajirin2425 | github.com/vulcaneise<br>Lokasi : Jakarta, Indonesia`;
+            } else {
+                responseLine.innerHTML = `Perintah tidak dikenali: '${escapeHtml(rawCmd)}'. Coba: whoami, projects, certs, contact, clear.`;
+            }
+
+            outputEl.appendChild(responseLine);
+            outputEl.scrollTop = outputEl.scrollHeight;
+            inputEl.value = '';
+        }
+
+        // Project Category Filter
+        function filterProjects(category) {
+            const buttons = ['all', 'android', 'web'];
+            buttons.forEach(btn => {
+                const el = document.getElementById(`filter-${btn}`);
+                if (btn === category) {
+                    el.className = 'px-3 py-1.5 rounded-md bg-accent text-canvas font-semibold transition-all';
+                } else {
+                    el.className = 'px-3 py-1.5 rounded-md text-slate-400 hover:text-white transition-all';
+                }
+            });
+
+            const cards = document.querySelectorAll('.project-card');
+            cards.forEach(card => {
+                if (category === 'all' || card.dataset.category === category) {
+                    card.classList.remove('hidden');
+                } else {
+                    card.classList.add('hidden');
+                }
+            });
+        }
+
+        // Project Architecture Data
+        const projectDetails = {
+            pos: {
+                tag: 'WEB_ARCHITECTURE // DB_PERLAK_JAYA',
+                title: 'Sistem POS & Inventaris Toko Bangunan',
+                stack: 'PHP 8 • MySQL • Bootstrap • Role-Based Access Control',
+                diagram: `[Client Browser (Admin / Kasir)]
+        │
+        ▼  HTTPS / Session Auth
+[PHP Controller & Role Middleware]
+        │
+        ├──► [Modul Kasir & Mutasi Stok]
+        ├──► [Buku Besar Multi-Bank: BSI & Bank Aceh]
+        │
+        ▼  PDO / MySQLi Queries
+[MySQL Database: db_perlak_jaya]`,
+                bullets: [
+                    'Merancang skema database relasional untuk master barang, satuan material bangunan, riwayat stok masuk/keluar, dan transaksi penjualan.',
+                    'Menerapkan pembatasan hak akses berbasis peran (Role-Based Access) antara pemilik toko (Admin) dan operator kasir.',
+                    'Membangun modul pencatatan arus kas terpisah untuk pembayaran tunai maupun transfer rekening BSI dan Bank Aceh.'
+                ]
+            },
+            tilik: {
+                tag: 'MOBILE_ARCHITECTURE // TILIK_HEALTH',
+                title: 'Aplikasi Pemantauan Kesehatan “Tilik”',
+                stack: 'Kotlin • Jetpack Compose • Room Database • Retrofit • PHP/MySQL',
+                diagram: `[Jetpack Compose UI Layer]
+        │
+        ▼  StateFlow / ViewModel
+[Repository Layer (Offline-First Sync)]
+   ├──► [Room Local Database (SQLite)]
+   └──► [Retrofit HTTP Client] ──► [REST API (PHP/MySQL)]`,
+                bullets: [
+                    'Membangun antarmuka pengguna modern menggunakan Jetpack Compose berdasarkan spesifikasi alur pencatatan gejala kesehatan klien.',
+                    'Mengimplementasikan Room Database sebagai penyimpanan lokal dan Retrofit untuk pertukaran data JSON dengan server PHP/MySQL.'
+                ]
+            },
+            senshva: {
+                tag: 'MOBILE_ARCHITECTURE // SENS_HVA_RSUD',
+                title: 'Aplikasi Kesiapsiagaan Darurat “SENS-HVA”',
+                stack: 'Kotlin • Jetpack Compose • Room Database • Studi Kasus RSUD Cipayung',
+                diagram: `[Compose Form & Assessment UI]
+        │
+        ▼  HVA Risk Scoring Engine
+[Domain Calculation (Probability × Impact)]
+        │
+        ▼  DAO Transactions
+[Room Local Database (Structured Assessment Records)]`,
+                bullets: [
+                    'Mengdigitalisasi instrumen penilaian Hazard Vulnerability Analysis (HVA) untuk pemetaan kesiapsiagaan darurat fasilitas kesehatan.',
+                    'Menyusun penyimpanan riwayat asesmen terstruktur menggunakan Room Database agar mudah ditinjau kembali secara offline.'
+                ]
+            },
+            ecomove: {
+                tag: 'MOBILE_ARCHITECTURE // ECOMOVE_TRACKER',
+                title: 'Aplikasi Pelacak Kebugaran & Jejak Karbon “EcoMove”',
+                stack: 'Kotlin • XML Layout • View Binding • Room Database',
+                diagram: `[Activity / Fragment (XML + ViewBinding)]
+        │
+        ▼  Activity & Carbon Conversion Logic
+[Local Persistence Manager]
+        │
+        ▼
+[Room Database (Workout & Emission Logs)]`,
+                bullets: [
+                    'Mengembangkan fitur pencatatan jarak tempuh aktivitas fisik dan konversi estimasi penghematan emisi karbon.',
+                    'Dipresentasikan dan didemonstrasikan pada pameran karya inovasi mahasiswa EXPO TECH ITPLN 2025/2026.'
+                ]
+            }
+        };
+
+        function openProjectModal(key) {
+            const data = projectDetails[key];
+            if (!data) return;
+            document.getElementById('modalProjectTag').textContent = data.tag;
+            document.getElementById('modalProjectTitle').textContent = data.title;
+            document.getElementById('modalProjectStack').textContent = data.stack;
+            document.getElementById('modalProjectDiagram').textContent = data.diagram;
+
+            const list = document.getElementById('modalProjectBullets');
+            list.innerHTML = '';
+            data.bullets.forEach(item => {
+                const li = document.createElement('li');
+                li.textContent = item;
+                list.appendChild(li);
+            });
+
+            const modal = document.getElementById('projectModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeProjectModal() {
+            const modal = document.getElementById('projectModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        // Certificate Inspection Data
+        const certDetails = {
+            pesanbayu: {
+                title: 'EXPO TECH ITPLN 2025/2026 — Kelompok Pesan Bayu',
+                serial: '0031.152/SER/1/A0/01/2026',
+                date: '12 - 15 Januari 2026',
+                role: 'Peserta (Anggota Kelompok Pesan Bayu)',
+                issuer: 'Rektor Institut Teknologi PLN (ITPLN)',
+                desc: 'Sertifikat penghargaan atas keikutsertaan aktif sebagai Anggota Kelompok Pesan Bayu dalam pameran dan demonstrasi karya teknologi EXPO TECH ITPLN Tahun Akademik 2025/2026.',
+                previewHtml: `<div class="w-full h-64 sm:h-72 cert-crop-top"></div>`
+            },
+            ecomove_cert: {
+                title: 'EXPO TECH ITPLN 2025/2026 — Kelompok EcoMove',
+                serial: '0031.153/SER/1/A0/01/2026',
+                date: '12 - 15 Januari 2026',
+                role: 'Peserta (Anggota Kelompok EcoMove)',
+                issuer: 'Rektor Institut Teknologi PLN (ITPLN)',
+                desc: 'Sertifikat penghargaan atas keikutsertaan aktif sebagai Anggota Kelompok EcoMove dalam menampilkan aplikasi Android pelacak aktivitas kebugaran dan pengurangan jejak karbon pada EXPO TECH ITPLN 2025/2026.',
+                previewHtml: `<div class="w-full h-64 sm:h-72 cert-crop-mid"></div>`
+            },
+            cateye: {
+                title: 'EXPO TECH ITPLN 2025/2026 — Kelompok Cateye',
+                serial: '0031.154/SER/1/A0/01/2026',
+                date: '12 - 15 Januari 2026',
+                role: 'Peserta (Anggota Kelompok Cateye)',
+                issuer: 'Rektor Institut Teknologi PLN (ITPLN)',
+                desc: 'Sertifikat penghargaan atas keikutsertaan aktif sebagai Anggota Kelompok Cateye dalam ajang pameran inovasi teknologi mahasiswa EXPO TECH ITPLN 2025/2026.',
+                previewHtml: `<div class="w-full h-64 sm:h-72 cert-crop-bot"></div>`
+            },
+            webinar: {
+                title: 'Webinar Lab Embedded System & Computer Network',
+                serial: '008/ES-WB02/06/2026',
+                date: 'Minggu, 14 Juni 2026',
+                role: 'Peserta',
+                issuer: 'Fakultas Telematika Energi — ITPLN',
+                desc: 'Sertifikat partisipasi pada Webinar Laboratorium Embedded System & Computer Network dengan tema “Negosiasi Efektif Berbasis Emotional Intelligence” yang disahkan oleh Kepala Laboratorium dan Dekan Fakultas Telematika Energi ITPLN.',
+                previewHtml: `<img src="./sertif-webinar.jpg" alt="Sertifikat Webinar" onerror="this.onerror=null; this.src='https://placehold.co/800x560/0E131B/22D3EE?text=WEBINAR+EMBEDDED+SYSTEM';" class="w-full max-h-80 object-contain mx-auto bg-white">`
+            },
+            semnas: {
+                title: 'Seminar Nasional HIMAKA ITPLN 2026',
+                serial: '0228.178/SER/4/D0/07/2026',
+                date: '24 Juni 2026',
+                role: 'Peserta',
+                issuer: 'HIMAKA & Fakultas Telematika Energi ITPLN',
+                desc: 'Sertifikat penghargaan atas partisipasi sebagai peserta dalam Seminar Nasional Himpunan Mahasiswa Teknik Informatika (HIMAKA) ITPLN bertema “Peran Green IT dan Big Data dalam Mendukung Transisi Industri 5.0”.',
+                previewHtml: `<img src="./sertif-semnas.jpg" alt="Sertifikat Seminar Nasional" onerror="this.onerror=null; this.src='https://placehold.co/800x560/0E131B/22D3EE?text=SEMINAR+NASIONAL+HIMAKA';" class="w-full max-h-80 object-contain mx-auto bg-white">`
+            },
+            funtastic: {
+                title: 'Funtastic by HIMAKA ITPLN',
+                serial: '0242/39/SER/4/D0/10/2025',
+                date: '23 - 27 September 2025',
+                role: 'Panitia — Staff Konsumsi',
+                issuer: 'HIMAKA & Fakultas Telematika Energi ITPLN',
+                desc: 'Sertifikat apresiasi atas partisipasi, dedikasi, dan kerja keras sebagai Staff Konsumsi dalam menyukseskan penyelenggaraan acara Funtastic by HIMAKA di Institut Teknologi PLN.',
+                previewHtml: `<img src="./sertfi-panit-funtastic.jpg" alt="Sertifikat Funtastic" onerror="this.onerror=null; this.src='https://placehold.co/800x560/0E131B/22D3EE?text=FUNTASTIC+HIMAKA';" class="w-full max-h-80 object-contain mx-auto bg-white">`
+            }
+        };
+
+        function openCertModal(key) {
+            const data = certDetails[key];
+            if (!data) return;
+            document.getElementById('modalCertPreviewContainer').innerHTML = data.previewHtml;
+            document.getElementById('modalCertSerial').textContent = data.serial;
+            document.getElementById('modalCertDate').textContent = data.date;
+            document.getElementById('modalCertRole').textContent = data.role;
+            document.getElementById('modalCertIssuer').textContent = data.issuer;
+            document.getElementById('modalCertTitle').textContent = data.title;
+            document.getElementById('modalCertDesc').textContent = data.desc;
+
+            const modal = document.getElementById('certModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeCertModal() {
+            const modal = document.getElementById('certModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        // Close modals on Escape key or backdrop click
+        window.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                closeProjectModal();
+                closeCertModal();
+            }
+        });
+        document.getElementById('projectModal').addEventListener('click', (e) => {
+            if (e.target.id === 'projectModal') closeProjectModal();
+        });
+        document.getElementById('certModal').addEventListener('click', (e) => {
+            if (e.target.id === 'certModal') closeCertModal();
+        });
+    </script>
+</body>
+</html>
